@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" id="viewport-meta" content="width=device-width, initial-scale=1.0">
+  <script>
+    try {
+      var m = localStorage.getItem('islam11_view_mode_v1');
+      if (m === 'mobile' || m === 'desktop') {
+        document.documentElement.setAttribute('data-view-mode', m);
+        if (m === 'desktop') document.getElementById('viewport-meta').setAttribute('content', 'width=1200');
+      }
+    } catch (e) {}
+  </script>
+  <title>تربية إسلامية 11 | بنك الأسئلة الوزارية</title>
+  <meta name="description" content="بنك أسئلة تفاعلي للتربية الإسلامية للصف الحادي عشر الفصل الدراسي الأول (منهج سلطنة عمان): اختيار من متعدد، أكمل الآية، اكتب الآية والحديث، مع الإجابة والشرح.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="islamic.css">
+</head>
+<body>
+  <div class="bg-decor decor-1"></div>
+  <div class="bg-decor decor-2"></div>
+  <div class="bg-decor decor-3"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon">📖</span>
+        <div class="brand-text">
+          <strong>تربية إسلامية 11</strong>
+          <small>الفصل الدراسي الأول · بنك الأسئلة الوزارية</small>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="mode-toggle fs-toggle" id="fs-toggle" type="button" title="ملء الشاشة" aria-label="ملء الشاشة">
+          <span class="fs-icon">⛶</span><span class="fs-label">ملء الشاشة</span>
+        </button>
+        <button class="mode-toggle" id="mode-toggle" type="button" title="تغيير طريقة العرض" aria-label="تغيير طريقة العرض">
+          <span class="mode-emoji">📱</span><span class="mode-label">وضع الجوال</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== SETUP ===== -->
+    <section id="quiz-setup" class="quiz-setup">
+      <div class="quiz-hero">
+        <span class="hero-kicker">أسئلة وزارية · منهج سلطنة عمان</span>
+        <h1>اختبر نفسك في التربية الإسلامية،<br><span>أسئلة بنمط الامتحان الوزاري.</span></h1>
+        <p>بنك أسئلة للصف الحادي عشر (الفصل الأول) مبني على الكتاب المدرسي وأسئلة الامتحانات الوزارية السابقة: <strong>اختيار من متعدد، أكمل الآية والحديث، واكتب الآية والحديث</strong> كما في الامتحان. تظهر الإجابة الصحيحة والشرح بعد الضغط على «التالي».</p>
+        <div class="hero-stats">
+          <div class="stat"><strong>6</strong><span>وحدات دراسية</span></div>
+          <div class="stat"><strong>29</strong><span>درسًا</span></div>
+          <div class="stat"><strong id="stat-questions">0</strong><span>سؤالًا تفاعليًا</span></div>
+          <div class="stat"><strong>60</strong><span>درجة الاختبار</span></div>
+        </div>
+        <div class="hero-credit">إعداد: محمد الشكيلي — مدرسة حفص بن راشد</div>
+      </div>
+
+      <div class="setup-grid">
+        <div class="setup-card units-select-card">
+          <div class="setup-card-head">
+            <h3>١. اختر الوحدات</h3>
+            <div class="mini-actions">
+              <button class="link-btn" id="select-all-units">تحديد الكل</button>
+              <button class="link-btn" id="clear-all-units">إلغاء الكل</button>
+            </div>
+          </div>
+          <div id="setup-units" class="setup-units"></div>
+        </div>
+
+        <div class="setup-card">
+          <div class="setup-card-head"><h3>٢. إعدادات الاختبار</h3></div>
+          <div class="setting-group">
+            <label>عدد الأسئلة</label>
+            <div class="segmented" id="count-options">
+              <button data-count="10">10</button>
+              <button data-count="20" class="active">20</button>
+              <button data-count="30">30</button>
+              <button data-count="50">50</button>
+              <button data-count="all">الكل</button>
+            </div>
+          </div>
+          <div class="setting-group">
+            <label>نوع الأسئلة</label>
+            <div class="segmented" id="kind-options">
+              <button data-kind="all" class="active">كل الأنواع</button>
+              <button data-kind="mcq">اختيار من متعدد</button>
+              <button data-kind="verse">أكمل الآية والحديث</button>
+              <button data-kind="write">اكتب الآية والحديث</button>
+            </div>
+          </div>
+          <div class="setting-group">
+            <label>مصدر السؤال</label>
+            <div class="segmented" id="source-options">
+              <button data-source="all" class="active">الكل</button>
+              <button data-source="exam">من الامتحانات الوزارية</button>
+              <button data-source="extra">أسئلة إضافية</button>
+            </div>
+          </div>
+          <div class="setting-group switches">
+            <label class="switch-row">
+              <input type="checkbox" id="shuffle-options" checked>
+              <span class="switch"></span>
+              <span>ترتيب عشوائي للخيارات</span>
+            </label>
+            <label class="switch-row">
+              <input type="checkbox" id="shuffle-questions" checked>
+              <span class="switch"></span>
+              <span>ترتيب عشوائي للأسئلة</span>
+            </label>
+          </div>
+          <div class="setup-summary" id="setup-summary">الأسئلة المتاحة في اختيارك: <strong>0</strong></div>
+          <button class="btn btn-primary btn-block" id="start-quiz">🚀 ابدأ الاختبار</button>
+          <button class="btn btn-soft btn-block" id="quick-quiz">⚡ تحدي سريع: 10 أسئلة عشوائية</button>
+          <button class="btn btn-soft btn-block" id="quick-hifz">📖 اختبار الحفظ: آيات وأحاديث</button>
+        </div>
+      </div>
+
+      <div class="tips-strip">
+        <div class="tip-item"><span>📖</span><div><strong>أسئلة الحفظ</strong><p>«أكمل الآية» اختر الإجابة الصحيحة، و«اكتب الآية والحديث» اكتب إجابتك ثم قارنها بالنموذج الكامل وصحّح نفسك بأمانة.</p></div></div>
+        <div class="tip-item"><span>⏱️</span><div><strong>زمن الاختبار</strong><p>الزمن الفعلي للاختبار الوزاري ساعتان لـ 60 درجة. تدرّب على السرعة والدقة.</p></div></div>
+        <div class="tip-item"><span>🎯</span><div><strong>مصدر الأسئلة</strong><p>الأسئلة مبنية على الكتاب المدرسي وأسئلة الامتحانات الوزارية السابقة للفصل الأول، ولا تخرج عن أفكارها.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ===== PLAY ===== -->
+    <section id="quiz-play" class="quiz-play hidden">
+      <div class="play-top">
+        <div class="play-info">
+          <div class="play-progress-text"><span id="play-counter">السؤال 1 من 20</span><span id="play-score">النقاط: 0</span></div>
+          <div class="progress-bar slim"><div class="progress-fill" id="play-progress-fill"></div></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="quit-quiz">إنهاء الاختبار</button>
+      </div>
+
+      <div class="question-stage">
+        <div class="question-card" id="question-card">
+          <div class="q-badges" id="q-badges"></div>
+          <h2 class="q-text" id="q-text" dir="auto"></h2>
+          <div class="options-list" id="options-list"></div>
+          <div class="write-area hidden" id="write-area">
+            <textarea id="write-input" rows="4" placeholder="اكتب الآية أو الحديث هنا (اختياري)، ثم اضغط «اعرض النموذج» لمقارنة إجابتك."></textarea>
+            <p class="write-hint">التصحيح ذاتي: قارن كتابتك بالنموذج الكامل ثم اختر «مطابقة» أو «غير مطابقة».</p>
+          </div>
+          <div class="answer-panel hidden" id="answer-panel">
+            <div class="answer-head" id="answer-head"></div>
+            <div class="model-answer hidden" id="model-answer" dir="rtl"></div>
+            <p class="answer-explain" id="answer-explain" dir="auto"></p>
+            <div class="self-grade hidden" id="self-grade">
+              <span>هل إجابتك مطابقة للنموذج؟</span>
+              <button type="button" class="sg-btn sg-yes" data-g="1">✓ مطابقة</button>
+              <button type="button" class="sg-btn sg-no" data-g="0">✕ غير مطابقة</button>
+            </div>
+          </div>
+        </div>
+        <div class="play-actions">
+          <button class="btn btn-ghost" id="skip-question">لا أعرف — تخطَّ</button>
+          <button class="btn btn-primary btn-lg" id="next-question" disabled>التالي ←</button>
+        </div>
+        <p class="play-hint" id="play-hint">اختر إجابة ثم اضغط «التالي» لتظهر الإجابة الصحيحة والشرح.</p>
+      </div>
+    </section>
+
+    <!-- ===== RESULT ===== -->
+    <section id="quiz-result" class="quiz-result hidden">
+      <div class="result-hero">
+        <div class="score-ring" id="result-ring" style="--p:0"><span id="result-percent">0%</span></div>
+        <div class="result-headline">
+          <span class="hero-kicker">ملخص أدائك</span>
+          <h2 id="result-title">أحسنت!</h2>
+          <p id="result-subtitle"></p>
+          <div class="result-numbers">
+            <div class="rn good"><strong id="res-correct">0</strong><span>إجابة صحيحة</span></div>
+            <div class="rn bad"><strong id="res-wrong">0</strong><span>إجابة خاطئة</span></div>
+            <div class="rn neutral"><strong id="res-total">0</strong><span>إجمالي الأسئلة</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-card">
+          <h3>الأداء حسب الوحدة</h3>
+          <div id="result-units" class="result-units"></div>
+        </div>
+        <div class="result-card">
+          <h3>أسئلة تحتاج مراجعة</h3>
+          <div id="result-review" class="result-review"></div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" id="retry-wrong" hidden>🔁 أعد الأسئلة الخاطئة فقط</button>
+        <button class="btn btn-soft" id="new-quiz">🎯 اختبار جديد</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><strong>📖 تربية إسلامية 11</strong> — بنك أسئلة تفاعلي للصف الحادي عشر، الفصل الدراسي الأول.</div>
+      <div class="footer-note">حقوق المحتوى: <strong>محمد الشكيلي — مدرسة حفص بن راشد</strong> · للاستخدام التعليمي.</div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- First-visit device choice -->
+  <div id="device-gate" class="device-gate hidden" role="dialog" aria-modal="true" aria-labelledby="device-title">
+    <div class="device-gate-card">
+      <div class="dg-badge">📖</div>
+      <h2 id="device-title">كيف تريد عرض الموقع؟</h2>
+      <p>اختر الشكل المريح لجهازك، وسنضبط الصفحة عليه. يمكنك تغييره في أي وقت من زر الوضع بالأعلى.</p>
+      <div class="dg-options">
+        <button class="dg-option" type="button" data-mode="mobile">
+          <span class="dg-emoji">📱</span>
+          <strong>عرض الجوال</strong>
+          <span class="dg-desc">أزرار كبيرة وخطوط أوضح تناسب شاشة الجوال</span>
+        </button>
+        <button class="dg-option" type="button" data-mode="desktop">
+          <span class="dg-emoji">💻</span>
+          <strong>عرض الكمبيوتر</strong>
+          <span class="dg-desc">صفحة واسعة بأعمدة متعددة تناسب شاشة الكمبيوتر</span>
+        </button>
+      </div>
+      <button class="dg-later hidden" type="button" id="gate-later">إغلاق</button>
+      <div class="dg-credit">إعداد: محمد الشكيلي — مدرسة حفص بن راشد</div>
+    </div>
+  </div>
+
+  <script src="data-hifz.js"></script>
+  <script src="data-hifz-mcq.js"></script>
+  <script src="data-q1.js"></script>
+  <script src="data-q2.js"></script>
+  <script src="data-q3.js"></script>
+  <script src="data-q4.js"></script>
+  <script src="data-q5.js"></script>
+  <script src="data-q6.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
