@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="school-emblem.svg">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="islamic.css">
 </head>
@@ -25,10 +26,20 @@
   <div class="bg-decor decor-2"></div>
   <div class="bg-decor decor-3"></div>
 
+  <!-- خلفية شعار المدرسة -->
+  <div class="school-watermark" aria-hidden="true">
+    <img src="school-emblem.svg" alt="">
+    <div class="sw-text">
+      <strong>مدرسة حفص بن راشد</strong>
+      <span>للتعليم ما بعد الأساسي</span>
+      <span>بمحافظة مسقط</span>
+    </div>
+  </div>
+
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-icon">📖</span>
+        <span class="brand-icon brand-logo"><img src="school-emblem.svg" alt="شعار مدرسة حفص بن راشد"></span>
         <div class="brand-text">
           <strong>تربية إسلامية 11</strong>
           <small>الفصل الدراسي الأول · بنك الأسئلة الوزارية</small>
@@ -51,6 +62,7 @@
       <div class="quiz-hero">
         <span class="hero-kicker">أسئلة وزارية · منهج سلطنة عمان</span>
         <h1>اختبر نفسك في التربية الإسلامية،<br><span>أسئلة بنمط الامتحان الوزاري.</span></h1>
+        <div class="hero-ornament" aria-hidden="true"><i></i><b>✦</b><i></i></div>
         <p>بنك أسئلة للصف الحادي عشر (الفصل الأول) مبني على الكتاب المدرسي وأسئلة الامتحانات الوزارية السابقة: <strong>اختيار من متعدد، أكمل الآية والحديث، واكتب الآية والحديث</strong> كما في الامتحان. تظهر الإجابة الصحيحة والشرح بعد الضغط على «التالي».</p>
         <div class="hero-stats">
           <div class="stat"><strong>6</strong><span>وحدات دراسية</span></div>
@@ -58,7 +70,8 @@
           <div class="stat"><strong id="stat-questions">0</strong><span>سؤالًا تفاعليًا</span></div>
           <div class="stat"><strong>60</strong><span>درجة الاختبار</span></div>
         </div>
-        <div class="hero-credit">إعداد: محمد الشكيلي — مدرسة حفص بن راشد</div>
+        <div class="hero-credit">عمل الطالب: محمد الشكيلي — الصف الحادي عشر/عاشر</div>
+        <img src="school-emblem.svg" alt="" aria-hidden="true" class="hero-emblem">
       </div>
 
       <div class="setup-grid">
@@ -202,8 +215,14 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <div><strong>📖 تربية إسلامية 11</strong> — بنك أسئلة تفاعلي للصف الحادي عشر، الفصل الدراسي الأول.</div>
-      <div class="footer-note">حقوق المحتوى: <strong>محمد الشكيلي — مدرسة حفص بن راشد</strong> · للاستخدام التعليمي.</div>
+      <div class="footer-brand">
+        <img src="school-emblem.svg" alt="شعار مدرسة حفص بن راشد" class="footer-emblem">
+        <div>
+          <strong>تربية إسلامية 11</strong> — بنك أسئلة تفاعلي للصف الحادي عشر، الفصل الدراسي الأول.
+          <div class="footer-school">مدرسة حفص بن راشد للتعليم ما بعد الأساسي — محافظة مسقط</div>
+        </div>
+      </div>
+      <div class="footer-note">حقوق المحتوى: <strong>عمل الطالب محمد الشكيلي — الصف الحادي عشر/عاشر</strong> · للاستخدام التعليمي.</div>
     </div>
   </footer>
 
@@ -212,7 +231,7 @@
   <!-- First-visit device choice -->
   <div id="device-gate" class="device-gate hidden" role="dialog" aria-modal="true" aria-labelledby="device-title">
     <div class="device-gate-card">
-      <div class="dg-badge">📖</div>
+      <div class="dg-badge dg-logo"><img src="school-emblem.svg" alt="شعار مدرسة حفص بن راشد"></div>
       <h2 id="device-title">كيف تريد عرض الموقع؟</h2>
       <p>اختر الشكل المريح لجهازك، وسنضبط الصفحة عليه. يمكنك تغييره في أي وقت من زر الوضع بالأعلى.</p>
       <div class="dg-options">
@@ -228,7 +247,7 @@
         </button>
       </div>
       <button class="dg-later hidden" type="button" id="gate-later">إغلاق</button>
-      <div class="dg-credit">إعداد: محمد الشكيلي — مدرسة حفص بن راشد</div>
+      <div class="dg-credit">عمل الطالب: محمد الشكيلي — الصف الحادي عشر/عاشر<br>مدرسة حفص بن راشد للتعليم ما بعد الأساسي بمحافظة مسقط</div>
     </div>
   </div>
 
